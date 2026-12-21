@@ -1,0 +1,4 @@
+min_seconds: 180
+max_seconds: 300
+target_seconds: 240
+style: Cinematic

@@ -1,0 +1,56 @@
+# Use a non-synced data directory when the checkout lives in OneDrive.
+runtime_root: ${LOCALAPPDATA}/AI-Family-Film-Maker
+paths:
+  input: 01_INPUT
+  workspace: 02_WORKSPACE
+  output: 03_OUTPUT
+  database: 04_DATABASE/family_film.db
+  logs: 98_LOGS
+  schema: 04_DATABASE/schema.sql
+  migrations: 04_DATABASE/migrations
+  weights: 05_CONFIG/scoring_weights.yaml
+  preferences: 05_CONFIG/user_preferences.yaml
+  presets: 05_CONFIG/presets
+  plan_schema: 05_CONFIG/edit_plan.schema.json
+  model: .tools/models/base
+tools:
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+output:
+  width: 1920
+  height: 1080
+  fps: 30
+  video_codec: libx264
+  audio_codec: aac
+  container: mp4
+  crf: 20
+  encode_preset: fast
+  sample_rate: 48000
+analysis:
+  max_keyframes: 12
+  sample_interval: 12
+  scene_threshold: 27
+  min_scene_seconds: 1
+  frame_width: 384
+  silence_db: -35
+  silence_seconds: 0.35
+  proxy_width: 640
+  transcribe: false
+  device: cpu
+  compute_type: int8
+  language: null
+planning:
+  photo_seconds: 3
+  max_clip_seconds: 8
+  crossfade_seconds: 0.35
+  original_volume: 1
+  music_volume: 0.16
+  subtitle_mode: "off"
+ai:
+  max_frames: 16
+  max_transcript_chars: 2500
+quality:
+  max_retries: 1
+  duration_tolerance: 0.20
+  black_seconds: 0.45
+  clip_peak_db: -0.10
